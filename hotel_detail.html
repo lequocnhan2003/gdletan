@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">Chi tiết Khách sạn</title>
+    <link rel="stylesheet" href="style.css"> 
+    <link rel="stylesheet" href="css/detail_style.css"> 
+    <link rel="icon" href="data:;base64,iVBORw0KGgo=">
+</head>
+<body>
+    <header>
+        </header>
+
+    <main id="main-content" class="detail-container">
+        <a href="dashboard.html" class="btn-back-checkout">
+            ← Quay lại 
+        </a>
+        <div class="hotel-detail-grid">
+            
+            <div class="hotel-main-info">
+                <h1 id="hotel-name">Đang tải...</h1>
+                <p class="location-address">📍 <span id="hotel-address">Đang tải địa chỉ...</span></p>
+                
+                <div class="main-image-container">
+                    <img id="main-hotel-image" src="images/placeholder.jpg" alt="Ảnh khách sạn">
+                </div>
+                
+                <div class="detail-section">
+                    <h2>Mô tả Khách sạn</h2>
+                    <p id="hotel-description">Đang tải mô tả chi tiết...</p>
+                </div>
+                
+                <div class="detail-section">
+                    <h2>Tiện nghi chính</h2>
+                    <ul id="hotel-amenities" class="amenities-list">
+                        </ul>
+                </div>
+            </div>
+
+            <div class="booking-sidebar">
+                <h3>Đặt phòng & Thanh toán</h3>
+                
+                <div class="room-selector-group">
+                    <button class="room-type-btn active" data-room-type="Single">Phòng Đơn (Single Room)</button>
+                    <button class="room-type-btn" data-room-type="Double">Phòng Đôi (Double/Twin Room)</button>
+                    <button class="room-type-btn" data-room-type="Suite">Phòng Master/Suite</button>
+                </div>
+                
+                <div class="price-box">
+                    <p class="price-label">Giá thuê theo ngày từ:</p>
+                    <div id="final-price" class="final-price">Đang tải...</div>
+                    <p class="sub-text">(Đã bao gồm thuế GTGT)</p>
+                </div>
+
+                <button class="btn-primary" onclick="bookHotelDetail()">TIẾN HÀNH ĐẶT PHÒNG</button>
+                
+                <div class="rating-box">
+                    <p>Đánh giá khách hàng:</p>
+                    <div id="hotel-rating">
+                        </div>
+                </div>
+            </div>
+            
+        </div>
+        
+    </main>
+
+    <footer>
+        </footer>
+
+    <script src="auth/auth.js"></script> 
+    <script src="auth/rooms.js"></script> 
+    <script>
+        // Lấy dữ liệu khách sạn từ rooms.js. Chạy được khi rooms.js đã tải.
+        const hotelData = getHotels();
+        
+        // Hàm định dạng tiền tệ
+        function formatVND(amount) {
+            if (typeof amount !== 'number' || isNaN(amount)) {
+                return '0 VND';
+            }
+            return amount.toLocaleString('vi-VN') + ' VND';
+        }
+
+        // Hàm render tiện nghi
+        function renderAmenities(amenities) {
+            const ul = document.getElementById('hotel-amenities');
+            ul.innerHTML = ''; 
+
+            if (amenities && Array.isArray(amenities)) {
+                amenities.forEach(item => {
+                    const li = document.createElement('li');
+                    
+                    const firstSpaceIndex = item.indexOf(' ');
+                    let icon = item;
+                    let text = '';
+                    
+                    if (firstSpaceIndex !== -1) {
+                        icon = item.substring(0, firstSpaceIndex);
+                        text = item.substring(firstSpaceIndex + 1);
+                    } else {
+                        text = item;
+                        icon = '⭐';
+                    }
+
+                    li.innerHTML = `<span>${icon}</span> ${text}`;
+                    
+                    ul.appendChild(li);
+                });
+            }
+        }
+        
+        // Hàm xử lý chọn loại phòng và cập nhật giá
+        function setupRoomSelector(basePrice) {
+            const roomBtns = document.querySelectorAll('.room-type-btn');
+            const finalPriceDisplay = document.getElementById('final-price');
+
+            // 🛑 LOG: Kiểm tra giá cơ bản (Phải là kiểu 'number')
+            console.log("Base Price nhận được:", basePrice, typeof basePrice); 
+
+            // Mức giá giả định theo loại phòng
+            const priceMultipliers = {
+                'Single': 1.0,  
+                'Double': 1.5,  
+                'Suite': 2.5    
+            };
+
+            // 1. Khởi tạo giá cho nút đang active mặc định
+            const initialRoomType = document.querySelector('.room-type-btn.active').getAttribute('data-room-type');
+            const initialMultiplier = priceMultipliers[initialRoomType] || 1.0;
+            finalPriceDisplay.textContent = formatVND(basePrice * initialMultiplier);
+
+            // 2. Thêm Event Listener cho từng nút
+            roomBtns.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Cập nhật trạng thái 'active' (CSS)
+                    roomBtns.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+
+                    // Tính toán và cập nhật giá
+                    const roomType = this.getAttribute('data-room-type');
+                    const multiplier = priceMultipliers[roomType] || 1.0;
+                    const newPrice = basePrice * multiplier;
+
+                    // 🛑 LOG: Kiểm tra giá mới được tính
+                    console.log(`Phòng: ${roomType}, Hệ số: ${multiplier}, Giá mới: ${newPrice}`);
+                    
+                    finalPriceDisplay.textContent = formatVND(newPrice);
+                });
+            });
+        }
+
+        // Hàm tải chi tiết khách sạn
+        function loadHotelDetail() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const hotelId = urlParams.get('id');
+            
+            // Tìm kiếm khách sạn theo ID
+            const hotel = hotelData.find(h => h.id == hotelId);
+
+            if (hotel) {
+                // Cập nhật thông tin chính
+                document.getElementById('page-title').textContent = `${hotel.name} - Chi tiết`;
+                document.getElementById('hotel-name').textContent = hotel.name;
+                document.getElementById('hotel-address').textContent = hotel.address;
+                document.getElementById('hotel-description').textContent = hotel.description;
+                
+                // Cập nhật Ảnh Chính
+                const mainImage = document.getElementById('main-hotel-image');
+                // Khắc phục lỗi images/undefined
+                const imageSrc = hotel.mainImage ? `images/${hotel.mainImage}` : 'images/placeholder.jpg';
+                mainImage.src = imageSrc;
+                mainImage.alt = hotel.name;
+
+                // Cập nhật Đánh giá
+                document.getElementById('hotel-rating').innerHTML = `
+                    <span class="rating-score">⭐ ${hotel.rating || 'N/A'}/5</span>
+                    (${hotel.reviews || 0} reviews)
+                `;
+
+                // 🛑 SỬA LỖI GIÁ: Đảm bảo chuyển giá về số (float)
+                // Nếu giá của bạn có dấu phẩy (1.500.000) bạn cần làm sạch chuỗi trước khi dùng parseFloat
+                const basePrice = parseFloat(hotel.price) || 0; 
+
+                // Gọi hàm render Tiện nghi và Setup chọn phòng
+                renderAmenities(hotel.amenities);
+                setupRoomSelector(basePrice); 
+
+            } else {
+                // Hiển thị thông báo lỗi nếu không tìm thấy ID
+                document.getElementById('main-content').innerHTML = '<h1>Lỗi: Không tìm thấy Khách sạn này.</h1><p>Vui lòng kiểm tra lại ID khách sạn.</p>';
+            }
+        }
+
+        // Hàm xử lý nút "TIẾN HÀNH ĐẶT PHÒNG" (Chuyển trang Thanh toán)
+        function bookHotelDetail() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const hotelId = urlParams.get('id');
+
+    // 🛑 LẤY LOẠI PHÒNG ĐANG ĐƯỢC CHỌN (có class 'active')
+    const selectedRoomBtn = document.querySelector('.room-type-btn.active');
+    const selectedRoomType = selectedRoomBtn ? selectedRoomBtn.getAttribute('data-room-type') : 'Single';
+    
+    // Chuyển hướng sang trang thanh toán, truyền cả ID khách sạn và LOẠI PHÒNG
+    if (hotelId) {
+        window.location.href = `checkout.html?id=${hotelId}&roomType=${selectedRoomType}`;
+    } else {
+        alert("Không thể đặt phòng. Không tìm thấy ID khách sạn.");
+    }
+}
+        // Khởi tạo trang khi tải xong
+        window.onload = function() {
+            if (typeof checkAuth !== 'undefined') {
+                checkAuth(); // Kiểm tra đăng nhập (từ auth.js)
+            }
+            // Khắc phục lỗi "setupRoomSelector is not defined" (image_395086.png)
+            // Lỗi này xảy ra khi rooms.js chưa được tải, nhưng chúng ta đã gọi hàm sau khi đảm bảo rooms.js được script
+            loadHotelDetail(); 
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Hồ sơ Khách hàng</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+<div class="navbar">
+    <div class="navbar-left">
+        <a href="dashboard.html" class="btn-back">← Quay lại </a>
+        <h2>Hotel Booking System</h2>
+    </div>
+    <div class="navbar-right">
+        <button onclick="logout()">Đăng xuất</button>
+    </div>
+</div>
+
+<div class="container">
+    <div class="profile-box">
+        <h2>👤 Hồ sơ Cá nhân</h2>
+        <p class="greeting" id="userGreeting"></p>
+
+        <form id="profileForm">
+            <div class="form-group">
+                <label for="username">Tên đăng nhập (Username):</label>
+                <input type="text" id="username" name="username" disabled>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" >
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Số điện thoại:</label>
+                <input type="text" id="phone" name="phone" placeholder="Cập nhật SĐT...">
+            </div>
+
+            <div class="form-group">
+                <label for="address">Địa chỉ:</label>
+                <input type="text" id="address" name="address" placeholder="Cập nhật Địa chỉ...">
+            </div>
+
+            <button type="button" id="editButton">Cập nhật</button>
+            <button type="submit" id="saveButton" style="display: none;">Lưu Thay Đổi</button>
+            <p id="message" style="margin-top: 15px; color: green;"></p>
+        </form>
+    </div>
+</div>
+
+<script src="auth/auth.js"></script>
+<script>
+ // TRONG user_profile.html, thay thế đoạn script cũ
+
+// === CODE JAVASCRIPT ĐỂ TẢI VÀ CẬP NHẬT DỮ LIỆU ===
+window.onload = function() {
+    if (typeof checkAuth !== 'undefined') {
+        checkAuth(); // Kiểm tra đăng nhập
+    }
+    loadUserProfile(); 
+    
+    // Khởi tạo trạng thái ban đầu: VÔ HIỆU HÓA các trường Email, Phone, Address
+    document.getElementById('email').disabled = true;
+    document.getElementById('phone').disabled = true;
+    document.getElementById('address').disabled = true;
+};
+
+function loadUserProfile() {
+    const user = JSON.parse(localStorage.getItem("currentUser"));
+    
+    if (user) {
+        document.getElementById('userGreeting').textContent = `Xin chào, ${user.username}! Bạn có thể cập nhật thông tin của mình.`;
+        
+        // Hiển thị thông tin
+        document.getElementById('username').value = user.username || '';
+        document.getElementById('email').value = user.email || '';
+        document.getElementById('phone').value = user.phone || '';
+        document.getElementById('address').value = user.address || '';
+    }
+}
+
+// Logic Chỉnh sửa
+document.getElementById('editButton').addEventListener('click', () => {
+    // 1. KÍCH HOẠT các trường cần chỉnh sửa
+    document.getElementById('email').disabled = false;
+    document.getElementById('phone').disabled = false;
+    document.getElementById('address').disabled = false; 
+    
+    // 2. ẨN nút Chỉnh sửa, HIỆN nút Lưu
+    document.getElementById('editButton').style.display = 'none';
+    document.getElementById('saveButton').style.display = 'block';
+});
+
+// Logic Lưu
+document.getElementById('profileForm').addEventListener('submit', function(event) {
+    event.preventDefault();
+    
+    // Lấy thông tin mới
+    let user = JSON.parse(localStorage.getItem("currentUser"));
+    user.email = document.getElementById('email').value;
+    user.phone = document.getElementById('phone').value;
+    user.address = document.getElementById('address').value;
+
+    // Lưu lại vào localStorage
+    localStorage.setItem("currentUser", JSON.stringify(user));
+    
+    // 1. VÔ HIỆU HÓA lại các trường sau khi lưu
+    document.getElementById('email').disabled = true;
+    document.getElementById('phone').disabled = true;
+    document.getElementById('address').disabled = true;
+    
+    // 2. HIỆN nút Chỉnh sửa, ẨN nút Lưu
+    document.getElementById('editButton').style.display = 'block';
+    document.getElementById('saveButton').style.display = 'none';
+
+    document.getElementById('message').textContent = 'Cập nhật hồ sơ thành công!';
+    setTimeout(() => document.getElementById('message').textContent = '', 3000);
+});
+</script>
+</body>
+</html>

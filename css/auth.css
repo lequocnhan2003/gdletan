@@ -1,0 +1,128 @@
+/* Thiết lập chung */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: #f8f9fa; /* Màu nền nhẹ */
+}
+
+/* Container chính chia đôi màn hình */
+.container {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+}
+
+/* ------------------ BÊN TRÁI: HÌNH ẢNH ------------------ */
+.image-side {
+    flex: 2; /* Chiếm 2 phần (khoảng 66.6%) */
+    background-image: url("https://images.pexels.com/photos/261102/pexels-photo-261102.jpeg");
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+/* Lớp phủ (Overlay) cho hình ảnh để tăng tương phản và độ sâu */
+.image-side::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.2); /* Đen mờ 20% */
+}
+
+/* ------------------ BÊN PHẢI: FORM ------------------ */
+.form-side {
+    flex: 1; /* Chiếm 1 phần (khoảng 33.3%) */
+    background: #ffffff;
+    padding: 60px 50px; /* Padding rộng rãi */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    /* Đổ bóng nhẹ tinh tế */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+/* Tiêu đề */
+.form-side h2 {
+    margin-bottom: 30px; /* Khoảng cách lớn hơn */
+    font-size: 28px;
+    color: #333;
+    text-align: center;
+    font-weight: 600;
+}
+
+/* Thiết kế Input và Select */
+.form-side input,
+.form-side select {
+    width: 100%;
+    padding: 14px 18px; /* Padding lớn */
+    margin-bottom: 20px;
+    border: 1px solid #e0e0e0; /* Border nhạt */
+    border-radius: 8px; /* Bo tròn vừa phải */
+    font-size: 16px;
+    color: #333;
+    transition: all 0.3s ease;
+}
+
+/* Hiệu ứng khi focus */
+.form-side input:focus,
+.form-side select:focus {
+    border-color: #0e76a8; 
+    box-shadow: 0 0 0 3px rgba(14, 118, 168, 0.15); /* Hiệu ứng đổ bóng focus */
+    outline: none;
+}
+
+/* Nút bấm */
+.form-side button {
+    width: 100%;
+    padding: 14px;
+    background-color: #0e76a8; /* Màu xanh chuyên nghiệp */
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+    letter-spacing: 0.5px;
+}
+
+.form-side button:hover {
+    background-color: #085c85;
+    transform: translateY(-1px); /* Hiệu ứng nhấn nhẹ */
+}
+
+/* Phần chuyển đổi Đăng ký/Đăng nhập */
+.form-side p {
+    margin-top: 25px;
+    font-size: 15px;
+    text-align: center;
+    color: #666;
+}
+
+.form-side p a {
+    color: #0e76a8;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.2s;
+}
+
+.form-side p a:hover {
+    color: #085c85;
+    text-decoration: underline;
+}
+
+/* Tùy chọn: Logo */
+.logo {
+    width: 70px; /* Kích thước logo */
+    height: 70px;
+    display: block;
+    margin: 0 auto 20px auto;
+}

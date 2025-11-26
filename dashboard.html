@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Trang Khách Hàng</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css"> 
+    <link rel="icon" href="favicon.ico">
+    </head>
+<body>
+
+<div class="navbar">
+    <div class="navbar-left">
+        <h2>Hotel Booking System</h2>
+    </div>
+    
+    <div class="navbar-contact">
+        <a href="tel:19001833" class="contact-item">
+           Liên hệ hỗ trợ 📞 1900 1001
+        </a>
+        <a href="https://www.facebook.com/" target="_blank" class="social-icon">
+            <img src="images/tải xuống.png" alt="Facebook">
+        </a>
+        <a href="https://www.instagram.com/" target="_blank" class="social-icon">
+            <img src="images/tải xuốngg.jpg" alt="Instagram">
+        </a>
+        <a href="https://www.youtube.com/" target="_blank" class="social-icon">
+            <img src="images/tải xuống (1).png" alt="YouTube">
+        </a>
+    </div>
+
+    <div class="navbar-right">
+        <button onclick="logout()">Đăng xuất</button>
+    </div>
+</div>
+
+<div class="hero-section">
+    <div class="hero-image-gallery" style="background-image: url('images/mau-khach-san-5-sao-03-decox-design.jpg');">    
+        </div>
+    <div class="hero-content">
+        <h1 id="welcomeUserMessage">Chào mừng, Khách hàng thân thiết!</h1>
+        <p>Tìm kiếm và đặt phòng ngay hôm nay.</p>
+    </div>
+</div>
+<div class="container">
+    <div class="menu-wrapper">
+    <h3>Chức Năng Đặt Phòng</h3>
+    <p>  Vui lòng chọn mục bạn muốn:</p>
+
+    <div class="grid-menu">
+                <a href="rooms.html" class="menu-item">🏨 Xem & Đặt phòng</a>
+        <a href="booking_history.html" class="menu-item">🧾 Lịch sử Đặt phòng</a>
+        <a href="user_profile.html" class="menu-item">👤 Cập nhật tài khoản</a>
+    </div>
+</div>
+    
+    <div class="promotion-area-wrapper">
+    <h2>ƯU ĐÃI DÀNH CHO BẠN</h2>
+    <div class="promotion-grid">
+        
+        <div class="promotion-card">
+            <div class="promo-image-container">
+                <img src="images/9ce2f66bc955630b3a44_1756261699.jpg" alt="Ưu đãi khách sạn"> 
+                <span class="promo-tag">HOT!</span>
+            </div>
+            <div class="promo-content">
+                <h4>Nghỉ dưỡng trọn gói 2N1Đ</h4>
+                <p>Bao gồm 01 Bữa ăn chính, áp dụng cho 02 người lớn và 02 trẻ em dưới 6 tuổi.</p>
+                <div class="promo-price">
+                    <span>1,500,000 VND</span>
+                    <span class="interest">👤 120 người quan tâm</span>
+                </div>
+                <button class="btn-detail">Xem Chi Tiết</button>
+            </div>
+        </div>
+
+        <div class="promotion-card">
+            <div class="promo-image-container">
+                <img src="images/sapa_1762249194.png" alt="Ưu đãi Sapa">
+                <span class="promo-tag expired">HẾT HẠN</span>
+            </div>
+            <div class="promo-content">
+                <h4>Du lịch & Khám phá vùng tây bắc</h4>
+                <p>Áp dụng cho khách đặt phòng từ 3 đêm trở lên trong tháng 12.</p>
+                <div class="promo-price">
+                    <span>Chi tiết khi đặt phòng</span>
+                    <span class="interest">👤 50 người quan tâm</span>
+                </div>
+                 <button class="btn-detail disabled">Hết Hạn</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+</div>
+
+<script src="auth/auth.js"></script>
+
+<footer class="site-footer">
+    <div class="container footer-grid">
+        <div class="footer-column">
+            <h4>NHẬN THÔNG TIN ƯU ĐÃI</h4>
+            <div class="newsletter-form">
+                <input type="email" placeholder="Email nhận thông tin khuyến mãi">
+                <button class="btn-register-email">Đăng ký →</button>
+            </div>
+        </div>
+
+        <div class="footer-column">
+            <h4>BẠN CẦN GIÚP ĐỠ?</h4>
+            <ul>
+                <li><a href="#">Quản lý các đặt phòng</a></li>
+                <li><a href="#">Hỗ trợ</a></li>
+                <li><a href="#">Bạn muốn đặt chỗ?</a></li>
+                <li><a href="tel:19001001">📞 1900 1001</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column">
+            <h4>ĐIỀU KHOẢN & QUY ĐỊNH</h4>
+            <ul>
+                <li><a href="#">Điều khoản chung</a></li>
+                <li><a href="#">Quy định chung</a></li>
+                <li><a href="#">Quy định về thanh toán</a></li>
+                <li><a href="#">Quy định về xác nhận thông tin đặt phòng</a></li>
+                <li><a href="#">Chính sách giải quyết tranh chấp</a></li>
+                <li><a href="#">Chính sách quyền riêng tư</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2025 Hotel Booking System. All rights reserved.</p>
+    </div>
+</footer>
+
+<script>
+    // Thêm script hiển thị tên người dùng cho trang này
+    function displayUserName() {
+        const user = JSON.parse(localStorage.getItem("currentUser"));
+        const welcomeElement = document.getElementById("welcomeUserMessage");
+        
+        if (welcomeElement && user && user.username) {
+            welcomeElement.textContent = `Chào mừng, ${user.username}!`;
+        }
+    }
+    
+    // Tự động gọi khi tải trang
+    window.onload = function() {
+        if (typeof checkAuth !== 'undefined') {
+            checkAuth(); // Kiểm tra đăng nhập
+        }
+        displayUserName(); // Hiển thị tên người dùng
+    }
+</script>
+</body>
+</html>

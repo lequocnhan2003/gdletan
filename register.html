@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/auth.css">
+    <title>Đăng ký</title>
+</head>
+<body>
+<div class="container">
+    <div class="image-side"></div>
+
+    <form class="form-side" onsubmit="event.preventDefault(); register();"> 
+       
+
+        <h2>Đăng ký</h2>
+
+                <input type="text" id="regUsername" placeholder="Tên đăng nhập / Email" required>
+        
+        <input type="password" id="regPassword" placeholder="Mật khẩu" required>
+        
+        <input type="password" id="confirmPassword" placeholder="Nhập lại mật khẩu" required>
+        
+                <button type="submit">Tạo tài khoản</button>
+        <p>Đã có tài khoản? <a href="login.html">Đăng nhập</a></p>
+    </form>
+</div>
+<script src="auth/auth.js"></script> 
+</body>
+</html>

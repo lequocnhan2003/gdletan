@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lễ tân khách sạn</title>
+    <link rel="stylesheet" href="css/reception_dashboard.css" />
+  </head>
+  <body>
+    <div class="reception-root">
+      <header class="reception-header">
+        <h2>Lễ tân khách sạn</h2>
+        <p class="subtitle">Nhận phòng nhanh · Danh sách phòng</p>
+      </header>
+
+      <main class="reception-grid">
+        <section class="panel form-panel">
+          <h3>Nhận phòng nhanh</h3>
+          <form id="checkinForm" class="checkin-form" novalidate>
+            <label>
+              Họ và tên
+              <input
+                id="nameInput"
+                name="name"
+                type="text"
+                placeholder="vui lòng nhập họ tên"
+              />
+              <div
+                class="error-message"
+                id="nameError"
+                style="display: none"
+              ></div>
+            </label>
+            <label>
+              Phòng
+              <input
+                id="roomInput"
+                name="room"
+                type="text"
+                placeholder="phòng của bạn"
+              />
+              <div
+                class="error-message"
+                id="roomError"
+                style="display: none"
+              ></div>
+            </label>
+            <label>
+              Giờ vào
+              <input id="checkinInput" name="checkin" type="date" />
+              <div
+                class="error-message"
+                id="checkinError"
+                style="display: none"
+              ></div>
+            </label>
+            <label>
+              Giờ ra
+              <input id="checkoutInput" name="checkout" type="date" />
+              <div
+                class="error-message"
+                id="checkoutError"
+                style="display: none"
+              ></div>
+            </label>
+            <div class="form-actions">
+              <button id="submitBtn" type="submit" class="btn primary">
+                Đặt phòng
+              </button>
+              <button type="button" id="clearBtn" class="btn">xóa</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel rooms-panel">
+          <h3>Phòng/Đặt phòng (<span id="roomCount">0</span>)</h3>
+          <div id="roomsList" class="rooms-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      const STORAGE_KEY = "reception.reservations.v1";
+
+      let reservations = loadReservations();
+      let form = {
+        name: "",
+        room: "",
+        checkin: "",
+        checkout: "",
+      };
+      let touched = {};
+
+      const nameInput = document.getElementById("nameInput");
+      const roomInput = document.getElementById("roomInput");
+      const checkinInput = document.getElementById("checkinInput");
+      const checkoutInput = document.getElementById("checkoutInput");
+      const submitBtn = document.getElementById("submitBtn");
+      const clearBtn = document.getElementById("clearBtn");
+      const checkinForm = document.getElementById("checkinForm");
+      const roomsList = document.getElementById("roomsList");
+      const roomCount = document.getElementById("roomCount");
+
+      function loadReservations() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw
+            ? JSON.parse(raw)
+            : [
+                {
+                  id: 1,
+                  name: "Nguyen Van A",
+                  room: "101",
+                  status: "Đã nhận phòng",
+                  checkin: "",
+                  checkout: "",
+                },
+                {
+                  id: 2,
+                  name: "Tran Thi B",
+                  room: "102",
+                  status: "Đã đặt phòng",
+                  checkin: "",
+                  checkout: "",
+                },
+              ];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      // Save reservations to localStorage
+      function saveReservations() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(reservations));
+        } catch (e) {
+          console.error("Cannot save to localStorage");
+        }
+      }
+
+      // Validation
+      function validate(f) {
+        const e = {};
+        if (!f.name || !f.name.trim()) e.name = "Name is required.";
+        if (!f.room || !f.room.trim()) e.room = "Room is required.";
+        else if (!/^\d+$/.test(f.room.trim()))
+          e.room = "Room must be numeric (e.g. 201).";
+        if (f.checkin && f.checkout) {
+          try {
+            const ci = new Date(f.checkin);
+            const co = new Date(f.checkout);
+            if (co < ci)
+              e.checkout = "Check-out must be same or after check-in.";
+          } catch (err) {
+            // ignore parse errors
+          }
+        }
+        return e;
+      }
+
+      // Event Listeners
+      nameInput.addEventListener("input", (e) => {
+        form.name = e.target.value;
+        touched.name = true;
+        updateErrors();
+        renderForm();
+      });
+
+      roomInput.addEventListener("input", (e) => {
+        form.room = e.target.value;
+        touched.room = true;
+        updateErrors();
+        renderForm();
+      });
+
+      checkinInput.addEventListener("change", (e) => {
+        form.checkin = e.target.value;
+        touched.checkin = true;
+        updateErrors();
+        renderForm();
+      });
+
+      checkoutInput.addEventListener("change", (e) => {
+        form.checkout = e.target.value;
+        touched.checkout = true;
+        updateErrors();
+        renderForm();
+      });
+
+      clearBtn.addEventListener("click", () => {
+        form = { name: "", room: "", checkin: "", checkout: "" };
+        touched = {};
+        nameInput.value = "";
+        roomInput.value = "";
+        checkinInput.value = "";
+        checkoutInput.value = "";
+        updateErrors();
+        renderForm();
+      });
+
+      checkinForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const currentErrors = validate(form);
+        if (Object.keys(currentErrors).length > 0) {
+          touched = { name: true, room: true, checkin: true, checkout: true };
+          updateErrors();
+          return;
+        }
+        const next = {
+          id: Date.now(),
+          name: form.name.trim(),
+          room: form.room.trim(),
+          status: "Đã nhận phòng",
+          checkin: form.checkin || "",
+          checkout: form.checkout || "",
+        };
+        reservations = [next, ...reservations];
+        saveReservations();
+        form = { name: "", room: "", checkin: "", checkout: "" };
+        touched = {};
+        nameInput.value = "";
+        roomInput.value = "";
+        checkinInput.value = "";
+        checkoutInput.value = "";
+        updateErrors();
+        renderForm();
+        renderRooms();
+      });
+
+      function updateErrors() {
+        const errors = validate(form);
+        const nameError = document.getElementById("nameError");
+        const roomError = document.getElementById("roomError");
+        const checkoutError = document.getElementById("checkoutError");
+
+        if (errors.name && touched.name) {
+          nameInput.classList.add("input-error");
+          nameError.textContent = errors.name;
+          nameError.style.display = "block";
+        } else {
+          nameInput.classList.remove("input-error");
+          nameError.style.display = "none";
+        }
+
+        if (errors.room && touched.room) {
+          roomInput.classList.add("input-error");
+          roomError.textContent = errors.room;
+          roomError.style.display = "block";
+        } else {
+          roomInput.classList.remove("input-error");
+          roomError.style.display = "none";
+        }
+
+        if (errors.checkout && touched.checkout) {
+          checkoutInput.classList.add("input-error");
+          checkoutError.textContent = errors.checkout;
+          checkoutError.style.display = "block";
+        } else {
+          checkoutInput.classList.remove("input-error");
+          checkoutError.style.display = "none";
+        }
+
+        submitBtn.disabled = Object.keys(errors).length > 0;
+      }
+
+      function renderForm() {
+        const errors = validate(form);
+        submitBtn.disabled = Object.keys(errors).length > 0;
+      }
+
+      function renderRooms() {
+        roomCount.textContent = reservations.length;
+        roomsList.innerHTML = "";
+
+        reservations.forEach((r) => {
+          const card = document.createElement("article");
+          const statusClass =
+            r.status === "Đã nhận phòng" ? "Đang có khách" : "Đã đặt trước";
+          card.className = `room-card ${statusClass}`;
+
+          const avatar = "https://decordi.vn/wp-content/uploads/2021/07/N2.jpg";
+
+          card.innerHTML = `
+          <img src="${avatar}" alt="guest">
+          <div class="room-info">
+            <strong>${r.name}</strong>
+            <span>Phòng ${r.room}</span>
+            ${
+              r.checkin || r.checkout
+                ? `<small class="dates">${r.checkin} → ${r.checkout}</small>`
+                : ""
+            }
+          </div>
+          <div class="room-actions">
+            <button class="btn small toggle-btn" data-id="${r.id}">
+              ${r.status === "Đã nhận phòng" ? "Đã đặt" : "Đã nhận phòng"}
+            </button>
+            <button class="btn small danger delete-btn" data-id="${r.id}">
+              Delete
+            </button>
+          </div>
+          <div class="room-status">${r.status}</div>
+        `;
+
+          roomsList.appendChild(card);
+        });
+
+        // Add event listeners to buttons
+        document.querySelectorAll(".toggle-btn").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            const id = parseInt(e.target.dataset.id);
+            toggleStatus(id);
+          });
+        });
+
+        document.querySelectorAll(".delete-btn").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            const id = parseInt(e.target.dataset.id);
+            deleteReservation(id);
+          });
+        });
+      }
+
+      function toggleStatus(id) {
+        reservations = reservations.map((r) => {
+          if (r.id !== id) return r;
+          const nextStatus =
+            r.status === "Đã nhận phòng" ? "Đã đặt trước" : "Đã nhận phòng";
+          return { ...r, status: nextStatus };
+        });
+        saveReservations();
+        renderRooms();
+      }
+
+      function deleteReservation(id) {
+        reservations = reservations.filter((r) => r.id !== id);
+        saveReservations();
+        renderRooms();
+      }
+
+      // Initial render
+      updateErrors();
+      renderForm();
+      renderRooms();
+    </script>
+  </body>
+</html>

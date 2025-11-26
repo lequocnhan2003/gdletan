@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+       
+    <meta charset="UTF-8" />
+       
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+       
+    <link rel="stylesheet" href="css/auth.css" />
+       
+    <title>Đăng nhập</title>
+  </head>
+  <body>
+    <div class="container">
+         
+      <div class="image-side"></div>
+
+             
+      <form class="form-side" onsubmit="event.preventDefault(); login();">
+                       
+        <h2>Đăng nhập</h2>
+
+               
+        <input
+          type="text"
+          id="username"
+          placeholder="Tên đăng nhập hoặc Email"
+          required
+        />
+        <input type="password" id="password" placeholder="Mật khẩu" required />
+
+               
+        <select id="role" required>
+                     
+          <option value="">Chọn quyền</option>
+                     
+          <option value="admin">Admin</option>
+                     
+          <option value="reception">Lễ tân</option>
+                     
+          <option value="user">Khách hàng</option>
+                 
+        </select>
+
+                <button type="submit">Đăng nhập</button>        
+        <p style="margin-top: 25px; text-align: center">
+          Bạn chưa có tài khoản?
+          <a
+            href="register.html"
+            style="color: #0e76a8; text-decoration: none; font-weight: bold"
+            >Đăng ký ngay</a
+          >
+        </p>
+           
+      </form>
+    </div>
+    <script src="auth/auth.js"></script>
+  </body>
+</html>

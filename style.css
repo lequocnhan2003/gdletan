@@ -1,0 +1,942 @@
+/* ======================================================= */
+/* 0. KIỂU DÁNG CHUNG (BASE STYLES) */
+/* ======================================================= */
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f7fa; /* Nền nhẹ nhàng */
+    color: #333;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+h1, h2, h3, h4 {
+    color: #007bff;
+    font-weight: 600;
+}
+
+a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+button {
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+}
+
+hr {
+    border: 0;
+    height: 1px;
+    background: #ddd;
+    margin: 20px 0;
+}
+
+/* ======================================================= */
+/* 1. THANH ĐIỀU HƯỚNG (NAVBAR) */
+/* ======================================================= */
+
+.navbar {
+    background: #007bff;
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-left h2 {
+    margin: 0;
+    color: white;
+    font-size: 24px;
+}
+
+.navbar-contact {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.contact-item {
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.navbar-right button {
+    background: #dc3545; /* Đăng xuất màu đỏ */
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.navbar-right button:hover {
+    background: #c82333;
+}
+
+/* ======================================================= */
+/* 2. GIAO DIỆN LOGIN/REGISTER */
+/* ======================================================= */
+
+.auth-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+.auth-image {
+    width: 50%;
+    background-size: cover;
+    background-position: center;
+}
+
+.auth-form-section {
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+}
+
+.auth-form-box {
+    background: white;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+}
+
+.auth-form-box h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #007bff;
+}
+
+.auth-form-box input[type="email"],
+.auth-form-box input[type="password"],
+.auth-form-box input[type="text"],
+.auth-form-box select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-size: 16px;
+}
+
+.auth-form-box button {
+    width: 100%;
+    padding: 12px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.auth-form-box button:hover {
+    background: #0056b3;
+    transform: translateY(-1px);
+}
+
+.auth-form-box p {
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* ======================================================= */
+/* 3. DASHBOARD CHUNG (ADMIN/USER) - MENU GRID */
+/* ======================================================= */
+
+.dashboard-header {
+    margin-bottom: 40px;
+}
+.menu-wrapper {
+    /* Màu nền xanh bạn muốn */
+    background-color: #9cc4de; /* Xanh da trời nhạt */
+    padding: 30px; /* Tạo không gian xung quanh các mục menu */
+    margin: 40px auto; /* Tạo khoảng cách với banner và ưu đãi */
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 123, 255, 0.1);
+    /* Giới hạn chiều rộng khu vực này */
+    max-width: 1100px;
+}
+
+
+
+.grid-menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+    padding: 20px 0;
+    margin-top: 20px;
+}
+
+.menu-item {
+    background: white;
+    border-radius: 12px;
+    padding: 30px;
+    text-align: center;
+    width: 250px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #333;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.menu-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 123, 255, 0.2);
+    color: #007bff;
+}
+
+.menu-item i {
+    font-size: 40px;
+    margin-bottom: 15px;
+    color: #1f7de1;
+}
+
+/* ======================================================= */
+/* 4. GIAO DIỆN TÌM KIẾM PHÒNG (ROOMS.HTML) - XỊN HƠN */
+/* ======================================================= */
+
+/* Form Tìm kiếm */
+.search-form-container {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin: 20px 0;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); 
+}
+
+.search-form {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.input-group {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 0 10px;
+    background: #f8f8f8;
+    flex-grow: 1;
+    transition: border-color 0.3s;
+}
+
+.input-group:focus-within {
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.2);
+}
+
+.input-group i {
+    color: #007bff;
+    margin-right: 8px;
+    font-size: 16px;
+}
+
+.search-form input,
+.search-form select {
+    padding: 10px 0;
+    border: none;
+    background: transparent;
+    flex-grow: 1;
+    outline: none;
+}
+
+.btn-search {
+    padding: 10px 25px;
+    background: linear-gradient(45deg, #007bff, #0056b3);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.3);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.btn-search:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 123, 255, 0.4);
+}
+
+/* Kết quả và Sắp xếp */
+.results-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    margin-bottom: 20px;
+}
+
+.results-summary h3 {
+    font-size: 20px;
+    color: #333;
+    font-weight: 600;
+}
+
+.sort-options select {
+    padding: 8px 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background: white;
+}
+
+/* Container cho danh sách khách sạn */
+.hotel-list-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px; 
+}
+
+.hotel-card {
+    display: flex; 
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    transition: box-shadow 0.3s;
+}
+
+.hotel-card:hover {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Phần Ảnh */
+.hotel-image-section {
+    width: 25%;
+    position: relative;
+}
+
+.hotel-image-section img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.view-more-btn {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+/* Phần Thông tin */
+.hotel-info-section {
+    width: 55%;
+    padding: 15px 20px;
+}
+
+.hotel-info-section h4 {
+    color: #0e76a8;
+    margin-top: 0;
+    font-size: 22px;
+}
+
+.location {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 10px;
+}
+
+.amenities span {
+    display: inline-block;
+    font-size: 18px;
+    margin-right: 10px;
+}
+
+.rating {
+    display: flex;
+    align-items: center;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.score {
+    font-weight: bold;
+    color: #28a745;
+    margin: 0 5px;
+    padding: 2px 6px;
+    border: 1px solid #28a745;
+    border-radius: 4px;
+}
+
+.reviews {
+    color: #777;
+    margin-left: 5px;
+}
+
+/* Phần Đặt phòng */
+.booking-section {
+    width: 20%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    background-color: #f7f7f7; 
+    border-left: 1px solid #eee;
+}
+
+.final-price {
+    font-size: 28px; 
+    font-weight: 800; 
+    color: #dc3545; 
+    margin-bottom: 5px;
+}
+
+.btn-book-room {
+    padding: 10px 20px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.2s;
+    width: 100%;
+    margin-top: 5px;
+}
+
+.btn-book-room:hover {
+    background: #0056b3;
+}
+
+.btn-book-room[disabled], .btn-book-room:disabled {
+    background: #dc3545; 
+    cursor: not-allowed;
+    color: white;
+    font-weight: bold;
+}
+
+.no-results {
+    text-align: center;
+    padding: 40px;
+    font-size: 18px;
+    color: #777;
+    background: white;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+/* ======================================================= */
+/* 5. RESPONSIVE (Tùy chọn) */
+/* ======================================================= */
+
+@media (max-width: 900px) {
+    .search-form {
+        flex-wrap: wrap;
+    }
+    .input-group, .btn-search {
+        width: calc(50% - 5px); 
+    }
+    .btn-search {
+        width: 100%;
+    }
+    
+    .hotel-card {
+        flex-direction: column;
+    }
+
+    .hotel-image-section,
+    .hotel-info-section,
+    .booking-section {
+        width: 100%;
+        border-left: none;
+        padding: 15px;
+    }
+    
+    .hotel-image-section {
+        height: 200px;
+    }
+
+    .booking-section {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px solid #eee;
+        background: white;
+    }
+    
+    .final-price {
+        margin-bottom: 0;
+    }
+    
+    .btn-book-room {
+        width: 40%;
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .auth-container {
+        flex-direction: column;
+    }
+    .auth-image, .auth-form-section {
+        width: 100%;
+    }
+    .auth-image {
+        height: 200px;
+    }
+    .input-group, .btn-search {
+        width: 100%; 
+    }
+}
+/* ------------------ CẬP NHẬT THANH ĐIỀU HƯỚNG TRANG ROOMS ------------------ */
+
+.btn-back {
+    /* Đảm bảo nút Quay lại nổi bật và khớp với màu sắc hệ thống */
+    background: #ffffff; /* Nền trắng */
+    color: #007bff;      /* Chữ xanh */
+    border: 1px solid #007bff;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.btn-back:hover {
+    background: #e6f7ff; /* Hơi xanh khi di chuột */
+    color: #0056b3;
+}
+
+/* Tinh chỉnh Navbar để nút Quay lại ở bên trái */
+.navbar-left {
+    display: flex;
+    align-items: center;
+}
+
+/* Tinh chỉnh phần bên trái của Navbar trên trang rooms để ưu tiên nút Quay lại */
+.rooms-page .navbar .navbar-left h2 {
+    /* Ẩn tiêu đề cũ nếu cần */
+    display: none; 
+}
+
+/* Đảm bảo Navbar có màu xanh để làm nổi bật nút Quay lại màu trắng/xanh */
+.navbar {
+    background: #007bff; 
+}
+/* ======================================================= */
+/* 6. DASHBOARD MỚI (DASHBOARD.HTML) */
+/* ======================================================= */
+
+/* ------------------ HERO SECTION (Banner) ------------------ */
+.hero-section {
+    position: relative;
+    width: 100%;
+    height: 40vh; /* Đặt chiều cao tương đối, 40% chiều cao màn hình */
+    overflow: hidden;
+    margin-bottom: 40px;
+}
+
+.hero-image-gallery {
+    /* Đảm bảo ảnh nền chiếm toàn bộ khu vực */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover; /* Rất quan trọng: đảm bảo ảnh vừa khung mà không bị kéo dãn */
+    background-position: center;
+    background-color: #333; /* Màu dự phòng */
+    opacity: 0.85; /* Giảm độ sáng để chữ dễ đọc */
+}
+
+.hero-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    text-align: center;
+    z-index: 10;
+}
+
+.hero-content h1 {
+    color: white;
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.hero-content p {
+    font-size: 18px;
+    margin: 0;
+}
+
+/* ------------------ NAV BAR ICONS (Khắc phục lỗi ảnh quá to) ------------------ */
+.social-icon img {
+    width: 24px;  /* Đặt lại kích thước ảnh mạng xã hội */
+    height: 24px;
+    vertical-align: middle;
+}
+/* ------------------ PROMOTION SECTION ------------------ */
+
+.promotion-area-wrapper {
+    margin-top: 50px;
+    margin-bottom: 50px;
+}
+
+.promotion-area-wrapper h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #dc3545; /* Màu đỏ cho ưu đãi */
+}
+
+.promotion-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Tối đa 2 cột */
+    gap: 30px;
+}
+
+.promotion-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    transition: transform 0.3s;
+}
+
+.promotion-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.promo-image-container {
+    position: relative;
+    height: 200px;
+}
+
+.promo-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.promo-tag {
+    position: absolute;
+    top: 15px;
+    left: 0;
+    background: #ffc107; /* Màu vàng */
+    color: #333;
+    padding: 5px 15px;
+    font-weight: bold;
+    border-top-right-radius: 5px;
+    border-bottom-right-radius: 5px;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.promo-tag.expired {
+    background: #6c757d; /* Màu xám cho hết hạn */
+    color: white;
+}
+
+.promo-content {
+    padding: 20px;
+}
+
+.promo-content h4 {
+    margin-top: 0;
+    font-size: 18px;
+    color: #007bff;
+}
+
+.promo-price {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #dc3545;
+}
+
+.promo-price .interest {
+    font-size: 14px;
+    font-weight: normal;
+    color: #6c757d;
+}
+
+.btn-detail {
+    width: 100%;
+    padding: 10px;
+    margin-top: 15px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+.btn-detail:hover {
+    background: #0056b3;
+}
+
+.btn-detail.disabled {
+    background: #6c757d;
+    cursor: not-allowed;
+}
+
+/* ------------------ RESPONSIVE CHO DASHBOARD ------------------ */
+
+@media (max-width: 768px) {
+    .promotion-grid {
+        grid-template-columns: 1fr; /* Chỉ hiển thị 1 cột trên điện thoại */
+    }
+    .hero-content h1 {
+        font-size: 30px;
+    }
+    .hero-section {
+        height: 30vh;
+    }
+}
+
+/* ======================================================= */
+/* 7. FOOTER (CHÂN TRANG) */
+/* ======================================================= */
+
+.site-footer {
+    background-color: #003366; /* Màu xanh navy đậm */
+    color: white;
+    padding: 40px 0 20px 0;
+    margin-top: 50px;
+}
+
+.footer-grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.footer-column {
+    flex: 1;
+    min-width: 250px;
+}
+
+.footer-column h4 {
+    color: #00bcd4; /* Màu xanh sáng hơn cho tiêu đề */
+    margin-bottom: 20px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-column ul li {
+    margin-bottom: 10px;
+}
+
+.footer-column ul li a {
+    color: #ccc;
+    font-size: 14px;
+    transition: color 0.2s;
+}
+
+.footer-column ul li a:hover {
+    color: white;
+    text-decoration: none;
+}
+
+/* Form Đăng ký Email */
+.newsletter-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.newsletter-form input {
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.btn-register-email {
+    padding: 10px 15px;
+    background: #ffc107; /* Màu vàng nổi bật */
+    color: #333;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+.btn-register-email:hover {
+    background: #e0b400;
+}
+
+/* Phần bản quyền */
+.footer-bottom {
+    border-top: 1px solid #004080;
+    margin-top: 30px;
+    padding-top: 20px;
+    text-align: center;
+    font-size: 13px;
+    color: #88aadd;
+}
+
+/* Responsive cho Footer */
+@media (max-width: 900px) {
+    .footer-grid {
+        flex-wrap: wrap;
+    }
+    .footer-column {
+        min-width: 45%;
+        margin-bottom: 20px;
+    }
+}
+
+@media (max-width: 600px) {
+    .footer-grid {
+        flex-direction: column;
+    }
+    .footer-column {
+        min-width: 100%;
+        margin-bottom: 30px;
+    }
+    .footer-column:last-child {
+        margin-bottom: 0;
+    }
+}
+
+
+/* TRONG style.css, thêm vào cuối file */
+
+/* ======================================================= */
+/* 8. TRANG HỒ SƠ KHÁCH HÀNG (USER_PROFILE.HTML) */
+/* ======================================================= */
+
+.profile-box {
+    background: white;
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    margin: 40px auto; /* Căn giữa */
+}
+
+.profile-box h2 {
+    text-align: center;
+    color: #007bff;
+    margin-bottom: 25px;
+}
+
+.greeting {
+    text-align: center;
+    color: #555;
+    margin-bottom: 30px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 16px;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+.form-group input:disabled {
+    background-color: #f4f4f4; /* Nền xám nhạt cho trường bị khóa */
+    color: #777;
+    cursor: not-allowed;
+}
+
+#editButton, #saveButton {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+#editButton {
+    background: #28a745; /* Màu xanh lá cho Chỉnh sửa */
+    color: white;
+    border: none;
+}
+
+#saveButton {
+    background: #007bff; /* Màu xanh dương cho Lưu */
+    color: white;
+    border: none;
+}
+
+#editButton:hover { background: #1e7e34; }
+#saveButton:hover { background: #0056b3; }
+
+/* Thêm hiệu ứng cho Navbar để có nút Quay lại */
+.navbar .navbar-left a.btn-back {
+    margin-right: 20px;
+}
+
+/* TRONG style.css */
+.hotel-card a.hotel-detail-link {
+    text-decoration: none; /* Loại bỏ gạch chân */
+    color: inherit; /* Giữ màu chữ như ban đầu */
+    display: flex; /* Quan trọng: Cho phép thẻ a bao gồm cả ảnh và info */
+    flex: 1; /* Cho phép nó chiếm không gian còn lại */
+}

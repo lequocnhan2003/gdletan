@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Dịch vụ Khách sạn</title>
+    <link rel="stylesheet" href="style.css"> 
+    <link rel="stylesheet" href="css/service_menu_style.css"> 
+</head>
+<body>
+    <div class="container main-content">
+        <h1>🍽️ Menu Dịch vụ & Đặt món</h1>
+        <p class="description">Vui lòng chọn các dịch vụ bổ sung bạn muốn đặt trước cho kỳ nghỉ của mình. Các dịch vụ này sẽ được cộng vào đơn hàng phòng.</p>
+        
+        <div id="service-menu-list">
+            </div>
+
+        <div class="order-summary">
+            <h2>Đơn hàng của bạn</h2>
+            <ul id="current-order-list">
+                <li>Chưa có dịch vụ nào được chọn.</li>
+            </ul>
+            <p class="total-price">Tổng cộng: <span id="final-service-price">0 VND</span></p>
+            
+            <button class="btn-add-to-cart">Thêm vào Đơn hàng Phòng</button>
+            
+            <a href="javascript:window.close()" class="btn-close-window">Đóng cửa sổ</a>
+        </div>
+    </div>
+    
+    <script src="auth/rooms.js"></script>
+    <script>
+        const SERVICE_CART_KEY = 'serviceCart';
+
+        // 1. Quản lý Giỏ hàng (LocalStorage)
+        function getServiceCart() {
+            const cartString = localStorage.getItem(SERVICE_CART_KEY);
+            return cartString ? JSON.parse(cartString) : [];
+        }
+
+        function saveServiceCart(cart) {
+            localStorage.setItem(SERVICE_CART_KEY, JSON.stringify(cart));
+        }
+
+        // 2. Cập nhật Giao diện Giỏ hàng
+        function updateOrderSummary() {
+            const cart = getServiceCart();
+            const listElement = document.getElementById('current-order-list');
+            const totalElement = document.getElementById('final-service-price');
+            let totalPrice = 0;
+
+            listElement.innerHTML = ''; 
+
+            if (cart.length === 0) {
+                listElement.innerHTML = '<li>Chưa có dịch vụ nào được chọn.</li>';
+            } else {
+                cart.forEach(item => {
+                    const listItem = document.createElement('li');
+                    listItem.className = 'cart-item';
+                    listItem.innerHTML = `
+                        ${item.name} (x **${item.quantity}**) - 
+                        ${(item.price * item.quantity).toLocaleString('vi-VN')} VND 
+                        <span class="remove-item" data-id="${item.id}" title="Bấm để giảm số lượng">[Giảm 1]</span>
+                    `;
+                    listElement.appendChild(listItem);
+                    totalPrice += item.price * item.quantity;
+                });
+            }
+
+            totalElement.textContent = totalPrice.toLocaleString('vi-VN') + " VND";
+            
+            // 3. Thêm sự kiện xóa/giảm số lượng
+            document.querySelectorAll('.remove-item').forEach(span => {
+                span.addEventListener('click', function() {
+                    // Giảm số lượng đi 1 khi bấm [Giảm 1]
+                    removeFromOrder(parseInt(this.getAttribute('data-id')));
+                });
+            });
+        }
+
+        // 4. Hàm Thêm vào Đơn hàng
+        window.addToOrder = function(serviceId) {
+            const services = getServices();
+            const serviceToAdd = services.find(s => s.id === serviceId);
+            
+            if (!serviceToAdd) return;
+
+            let cart = getServiceCart();
+            const existingItemIndex = cart.findIndex(item => item.id === serviceId);
+
+            if (existingItemIndex > -1) {
+                cart[existingItemIndex].quantity += 1;
+            } else {
+                cart.push({
+                    id: serviceToAdd.id,
+                    name: serviceToAdd.name,
+                    price: serviceToAdd.price,
+                    quantity: 1
+                });
+            }
+
+            saveServiceCart(cart);
+            updateOrderSummary();
+        }
+        
+        // 5. Hàm Giảm/Xóa khỏi Đơn hàng
+        function removeFromOrder(serviceId) {
+            let cart = getServiceCart();
+            const existingItemIndex = cart.findIndex(item => item.id === serviceId);
+            
+            if (existingItemIndex > -1) {
+                cart[existingItemIndex].quantity -= 1; 
+
+                if (cart[existingItemIndex].quantity <= 0) {
+                    // Xóa hẳn nếu số lượng về 0
+                    cart.splice(existingItemIndex, 1);
+                }
+            }
+            
+            saveServiceCart(cart);
+            updateOrderSummary();
+        }
+
+
+        // 6. Logic Tải trang (Load Menu)
+        window.onload = function() {
+            const menuList = document.getElementById('service-menu-list');
+            const services = getServices(); 
+            
+            services.forEach(service => {
+                const item = document.createElement('div');
+                item.className = 'menu-item';
+                item.innerHTML = `
+                    <h4>${service.name} (${service.type})</h4>
+                    <p>${service.description}</p>
+                    <div class="price-action">
+                        <span class="price">${service.price.toLocaleString('vi-VN')} VND</span>
+                        <button class="btn-order" onclick="addToOrder(${service.id})">Thêm</button>
+                    </div>
+                `;
+                menuList.appendChild(item);
+            });
+            
+            updateOrderSummary(); 
+        };
+        
+        // 7. Logic cho nút "Thêm vào Đơn hàng Phòng" (đóng cửa sổ)
+        document.querySelector('.btn-add-to-cart').addEventListener('click', function() {
+            alert('Các dịch vụ đã được cập nhật vào đơn hàng phòng. Vui lòng kiểm tra lại trên trang thanh toán.');
+            window.close();
+            // Nếu có thể, bạn nên dùng BroadcastChannel để thông báo cho trang checkout.html tải lại dữ liệu.
+        });
+        
+    </script>
+</body>
+</html>

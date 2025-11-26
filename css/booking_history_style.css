@@ -1,0 +1,66 @@
+.history-container {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.booking-card {
+    border: 1px solid #ddd;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    background-color: #fff;
+    transition: transform 0.2s;
+}
+
+.booking-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.booking-card h3 {
+    color: #007bff;
+    margin-top: 0;
+}
+
+.price-history {
+    font-weight: bold;
+    color: #dc3545; /* Màu đỏ cho giá */
+}
+
+.status-confirmed {
+    font-weight: bold;
+    color: #28a745; /* Màu xanh lá cây cho trạng thái */
+}
+
+/* --- KIỂU DÁNG CHO NÚT QUAY LẠI TRÊN TRANG CHECKOUT --- */
+
+.btn-back-checkout {
+    /* Thiết lập kiểu dáng chung */
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    
+    /* Màu sắc và viền */
+    background: #f1f1f1; /* Nền xám nhạt */
+    color: #333; 
+    border: 1px solid #ccc;
+    
+    /* Padding và hình dạng */
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-weight: 600;
+    margin-bottom: 20px; /* Tạo khoảng cách với tiêu đề */
+    text-decoration: none; /* Bỏ gạch chân */
+    transition: all 0.2s;
+}
+
+.btn-back-checkout:hover {
+    background: #e6e6e6; /* Đậm hơn khi di chuột */
+    color: #007bff; /* Thay đổi màu chữ sang xanh */
+    border-color: #007bff;
+    transform: translateX(-3px); /* Tạo hiệu ứng trượt nhẹ */
+}

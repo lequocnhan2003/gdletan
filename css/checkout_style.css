@@ -1,0 +1,166 @@
+/* TRONG css/checkout_style.css */
+
+/* 1. CONTAINER CHÍNH */
+/* Đổi từ .container sang .checkout-container để khớp với HTML mới */
+.checkout-container {
+    max-width: 800px;
+    margin: 50px auto;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+/* 2. HỘP TÓM TẮT (SUMMARY BOX) */
+/* Đổi từ #checkout-info sang .summary-box */
+.summary-box {
+    border: 1px dashed #007bff;
+    padding: 15px;
+    margin-bottom: 25px;
+    background-color: #f8faff;
+    border-radius: 8px;
+}
+.summary-box h2 {
+    color: #007bff;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+.summary-box p {
+    margin-bottom: 5px;
+}
+.summary-box .final-price {
+    font-size: 2em;
+    font-weight: bold;
+    color: #dc3545; /* Màu đỏ cho giá */
+}
+
+/* 3. PHẦN THÔNG TIN KHÁCH HÀNG VÀ THANH TOÁN */
+/* Thay thế #payment-form bằng các class mới: .customer-info-form và .payment-section */
+
+.customer-info-form h2,
+.payment-section h2 {
+    color: #007bff;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+    margin-top: 30px;
+}
+
+.customer-info-form input, 
+.payment-section select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box; 
+    font-size: 1em;
+}
+
+/* 4. NÚT HOÀN TẤT THANH TOÁN */
+/* Selector .btn-primary vẫn giữ nguyên */
+.btn-primary {
+    width: 100%;
+    padding: 15px;
+    background-color: #ffc107; /* Màu vàng cam */
+    color: #333;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.15em;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: background-color 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: #e0a800;
+}
+
+/* --- KIỂU DÁNG CHO NÚT QUAY LẠI TRÊN TRANG CHECKOUT --- */
+
+.btn-back-checkout {
+    /* Thiết lập kiểu dáng chung */
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    
+    /* Màu sắc và viền */
+    background: #f1f1f1; /* Nền xám nhạt */
+    color: #333; 
+    border: 1px solid #ccc;
+    
+    /* Padding và hình dạng */
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-weight: 600;
+    margin-bottom: 20px; /* Tạo khoảng cách với tiêu đề */
+    text-decoration: none; /* Bỏ gạch chân */
+    transition: all 0.2s;
+}
+
+.btn-back-checkout:hover {
+    background: #e6e6e6; /* Đậm hơn khi di chuột */
+    color: #007bff; /* Thay đổi màu chữ sang xanh */
+    border-color: #007bff;
+    transform: translateX(-3px); /* Tạo hiệu ứng trượt nhẹ */
+}
+
+/* --- KIỂU DÁNG CHO MỤC DỊCH VỤ MỚI --- */
+
+.service-section {
+    padding: 20px 0;
+    margin-top: 25px;
+    border-top: 1px dashed #ddd;
+    border-bottom: 1px dashed #ddd;
+}
+
+.service-section h2 {
+    color: #1a73e8; /* Màu xanh khác để phân biệt */
+    margin-bottom: 15px;
+}
+
+.service-list label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 1em;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+.service-list label:hover {
+    background-color: #f0f0f0;
+}
+
+.service-list input[type="checkbox"] {
+    margin-right: 10px;
+    transform: scale(1.2); /* Phóng to checkbox */
+}
+
+.service-total {
+    font-weight: bold;
+    color: #dc3545;
+    font-size: 1.1em;
+    margin-top: 15px;
+    padding-top: 10px;
+    border-top: 1px solid #eee;
+}
+
+/* Nút Xem Menu */
+.btn-view-menu {
+    display: inline-block;
+    background-color: #28a745; /* Màu xanh lá nổi bật */
+    color: white;
+    padding: 8px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-bottom: 20px;
+    transition: background-color 0.2s;
+}
+
+.btn-view-menu:hover {
+    background-color: #1e7e34;
+    text-decoration: none;
+}

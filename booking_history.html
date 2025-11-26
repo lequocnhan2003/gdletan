@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lịch sử Đặt phòng</title>
+    
+    <link rel="stylesheet" href="style.css"> 
+    <link rel="stylesheet" href="css/booking_history_style.css">
+    
+</head>
+<body>
+    <header>
+        </header>
+
+    <main class="history-container">
+
+            <a href="dashboard.html" class="btn-back-checkout">
+            ← Quay lại 
+        </a>
+
+        <h1>Lịch sử Đặt phòng của Bạn</h1>
+        <p>Hiển thị các đơn hàng đã đặt theo tài khoản khách hàng.</p>
+
+        <div id="history-list">
+            </div>
+        
+        <p id="no-history-message" style="display: none; text-align: center;">Bạn chưa có đơn đặt phòng nào.</p>
+    </main>
+
+    <footer>
+        </footer>
+
+    <script>
+        // 🛑 ID KHÁCH HÀNG GIẢ ĐỊNH (Phải khớp với ID trong checkout.html)
+        const currentCustomerId = 'user123'; 
+
+        function loadBookingHistory() {
+            const historyListDiv = document.getElementById('history-list');
+            const noHistoryMessage = document.getElementById('no-history-message');
+            
+            // Lấy toàn bộ lịch sử
+            const allHistory = JSON.parse(localStorage.getItem('bookingHistory')) || [];
+
+            // 1. Lọc theo ID khách hàng hiện tại
+            const userHistory = allHistory.filter(booking => booking.customerId === currentCustomerId);
+
+            if (userHistory.length === 0) {
+                noHistoryMessage.style.display = 'block';
+                return;
+            }
+
+            // 2. Tạo HTML cho từng đơn hàng
+            userHistory.forEach(booking => {
+                const bookingCard = document.createElement('div');
+                bookingCard.className = 'booking-card';
+                
+                bookingCard.innerHTML = `
+                    <h3>${booking.hotelName}</h3>
+                    <p><strong>Loại phòng:</strong> ${booking.roomType}</p>
+                    <p><strong>Ngày đặt:</strong> ${booking.bookingDate}</p>
+                    <p><strong>Tổng tiền:</strong> <span class="price-history">${booking.totalPrice}</span></p>
+                    <p><strong>Trạng thái:</strong> <span class="status-confirmed">${booking.status}</span></p>
+                    <button onclick="viewDetails('${booking.id}')">Xem chi tiết</button>
+                `;
+                historyListDiv.appendChild(bookingCard);
+            });
+        }
+
+        function viewDetails(bookingId) {
+            alert(`Đang xem chi tiết đơn hàng ID: ${bookingId}. Bạn có thể thêm trang chi tiết sau.`);
+        }
+
+        window.onload = loadBookingHistory;
+    </script>
+</body>
+</html>
